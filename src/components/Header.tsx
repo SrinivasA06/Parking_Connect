@@ -49,6 +49,12 @@ export default function Header() {
                 My Listings
               </Link>
               <Link
+                href="/host/stats"
+                className="text-gray-600 hover:text-purple-600"
+              >
+                Insights
+              </Link>
+              <Link
                 href="/host/list-space"
                 className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
               >
