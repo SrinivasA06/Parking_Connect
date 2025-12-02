@@ -22,6 +22,12 @@
 - **Authentication**: Requires JWT Bearer token
 - **Returns**: All listings owned by the authenticated user
 
+#### NEW: GET /api/stats
+- **Purpose**: Returns aggregated host earnings/booking stats
+- **Authentication**: Requires JWT Bearer token (host)
+- **Query Params**: `startDate`, `endDate` (ISO `YYYY-MM-DD`)
+- **Backed by**: Supabase stored procedure `public.get_host_booking_stats`
+
 ---
 
 ### 2. **Frontend Pages Updated**
@@ -57,6 +63,14 @@
 #### Header Component
 - ✅ Added "My Listings" link for logged-in users
 - ✅ Links to `/host/dashboard`
+- ✅ Added "Insights" shortcut to `/host/stats`
+
+#### `/host/stats` - Host Analytics
+- ✅ Date-range picker + quick filters (30d/90d/6m/1y)
+- ✅ Fetches `/api/stats` which calls the Supabase stored procedure
+- ✅ Cards for total earnings, bookings, avg price, months booked
+- ✅ Booking status breakdown and booking timeline
+- ✅ Error/loading states and auth guard
 
 ---
 
@@ -132,6 +146,44 @@ model Booking {
 ---
 
 ## How It All Works Together
+
+### Supabase Stored Procedure
+
+Run `supabase/sql/get_host_booking_stats.sql` inside the Supabase SQL editor (or via `psql`) to create the analytics function:
+
+```bash
+# Example using psql
+psql "$DIRECT_URL" -f supabase/sql/get_host_booking_stats.sql
+```
+
+The procedure accepts `host_id`, `start_date`, and `end_date`, and returns aggregated counts, earnings, and timeline data. The Next.js API calls it via `prisma.$queryRaw`.
+
+### Fetching Stats via API
+
+```bash
+curl "http://localhost:3000/api/stats?startDate=2025-01-01&endDate=2025-02-01" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+```
+
+Response:
+
+```json
+{
+  "stats": {
+    "periodStart": "2025-01-01T00:00:00.000Z",
+    "periodEnd": "2025-02-01T23:59:59.999Z",
+    "totalBookings": 4,
+    "totalEarnings": 1025,
+    "avgMonthlyPrice": 256.25,
+    "pendingBookings": 1,
+    "approvedBookings": 2,
+    "completedBookings": 1,
+    "cancelledOrRejectedBookings": 0,
+    "firstBooking": "2025-01-03T12:11:41.000Z",
+    "lastBooking": "2025-01-28T09:04:02.000Z"
+  }
+}
+```
 
 ### User Journey: Creating a Listing
 
