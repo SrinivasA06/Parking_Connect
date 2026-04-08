@@ -355,11 +355,3 @@ npm run db:studio    # Open Prisma Studio
 ## 📄 License
 
 This is a college project for educational purposes.
-
----
-
-## 🤝 Contact
-
-For questions about this project, please contact your instructor or TA.
-
-**Built with ❤️ using Next.js and TypeScript**
