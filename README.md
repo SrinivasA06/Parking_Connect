@@ -354,4 +354,4 @@ npm run db:studio    # Open Prisma Studio
 
 ## 📄 License
 
-This is a college project for educational purposes.
+This is a college project for only educational purposes.
